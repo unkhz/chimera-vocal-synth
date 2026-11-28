@@ -1,0 +1,8 @@
+# Subject: 50 characters, imperative, no period
+
+# Body: Explain why the change is happening. Make it self-contained.
+
+# Fill in these trailers and remove their leading "# " before committing.
+# Agent: <workspace agent name>
+# Models: <comma-separated model slugs>
+# Records: <comma-separated Arkku record identities such as task:add-search>
