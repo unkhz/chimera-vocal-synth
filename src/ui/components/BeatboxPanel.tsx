@@ -83,7 +83,11 @@ function Pads() {
         <button
           key={s.id}
           className={`pad pad-${s.role}${lit === s.id ? " lit" : ""}`}
-          onPointerDown={() => hit(s.id)}
+          onPointerDown={(e) => {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            e.preventDefault();
+            hit(s.id);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();

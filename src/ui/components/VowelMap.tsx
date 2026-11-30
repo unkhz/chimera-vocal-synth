@@ -87,6 +87,8 @@ export function VowelMap() {
       ref={ref}
       className="vowel-map"
       onPointerDown={(e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
         dragging.current = true;
         (e.target as Element).setPointerCapture(e.pointerId);
         apply(e);

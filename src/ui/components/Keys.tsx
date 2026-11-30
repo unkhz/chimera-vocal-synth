@@ -83,6 +83,8 @@ export function Keys() {
   const isBlack = (m: number) => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
   const whites = notes.filter((m) => !isBlack(m));
   const press = (m: number) => (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault();
     (e.target as Element).setPointerCapture(e.pointerId);
     byPointer.current.set(e.pointerId, m);
     void start();
