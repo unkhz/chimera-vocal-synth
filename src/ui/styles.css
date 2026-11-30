@@ -2911,6 +2911,36 @@ html.in-browser .resize-grip {
   display: none;
 }
 
+/* ---------- narrow two-column viewports (iPad landscape, 1280-1440 laptops): keep Play's six
+   encoder tabs on one row so a second row doesn't push Play's keys past the screen, and keep
+   Speak's consonant chart compact enough for an iPad landscape viewport without scrolling */
+@media (min-width: 1101px) and (max-width: 1550px) {
+  .app {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .right-play {
+    gap: 8px;
+  }
+  .enc-pages {
+    padding: 2px 8px 6px;
+  }
+  .enc-tabs {
+    gap: 3px;
+  }
+  .enc-tab {
+    padding: 4px 5px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .ipa-chart td {
+    height: 19px;
+  }
+  .ipa-chart button.ipa,
+  .ipa-chart .ipa-empty {
+    height: 18px;
+  }
+}
+
 /* ---------- the plugin's window doesn't scroll, and a 1120 x 800 window (LAYOUT_MIN) has no
    room to spare for the larger labels: Play's six encoder tabs stay on one row (a second row
    pushed the keys 7 px past the window), and Speak's consonant chart keeps the 15 px symbols in
