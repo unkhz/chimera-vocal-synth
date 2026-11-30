@@ -2941,6 +2941,26 @@ html.in-browser .resize-grip {
   }
 }
 
+/* Short landscape two-column viewports (iPad Safari with top bar, iPad mini, 720p): lower Play's
+   chart floors, dial diameter, and key-strip padding so Play fits down to ~700 px without scrolling. */
+@media (min-width: 1101px) and (max-height: 800px) {
+  .right-play .s-tube .screen-body,
+  .right-play .s-folds .screen-body,
+  .right-play .s-spec .screen-body {
+    min-height: 72px;
+  }
+  .right-play .s-voice .enc-dial {
+    width: min(58px, 100%);
+  }
+  .right-play .s-voice .enc-value {
+    font-size: 24px;
+  }
+  .right-play .s-keys .screen-body {
+    min-height: 74px;
+    padding: 6px 12px 8px;
+  }
+}
+
 /* ---------- the plugin's window doesn't scroll, and a 1120 x 800 window (LAYOUT_MIN) has no
    room to spare for the larger labels: Play's six encoder tabs stay on one row (a second row
    pushed the keys 7 px past the window), and Speak's consonant chart keeps the 15 px symbols in
